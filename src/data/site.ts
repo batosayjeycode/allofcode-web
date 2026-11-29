@@ -18,7 +18,7 @@ export const site = {
    * Public contact email. Leave `null` until an official inbox exists:
    * the Contact page and Organization schema only show it when set.
    */
-  contactEmail: null as string | null,
+  contactEmail: 'halo@allofcode.com' as string | null,
   /**
    * Official social profiles (used for Organization `sameAs` and the footer).
    * Add entries only for profiles that actually exist.
