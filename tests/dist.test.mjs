@@ -194,6 +194,18 @@ describe('canonical and social metadata', () => {
     });
   }
 
+  test('each tool page has its own 1200x630 social image', () => {
+    for (const slug of ['sql-compare', 'js-quiz']) {
+      const page = pages.find((p) => p.path === `/tools/${slug}/`);
+      const image = meta(page.html, 'og:image');
+      assert.equal(image, `${ORIGIN}/og/${slug}.png`);
+      assert.ok(meta(page.html, 'og:image:alt')?.length > 10, 'og:image:alt');
+      // PNG IHDR: width and height are big-endian uint32s at bytes 16 and 20.
+      const png = readFileSync(join(dist, new URL(image).pathname));
+      assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
+    }
+  });
+
   test('404 page is noindex and has no canonical', () => {
     const notFound = pages.find((p) => p.path === '/404/');
     assert.match(notFound.html, /<meta name="robots" content="noindex"/);
@@ -278,6 +290,18 @@ describe('sitemap and robots', () => {
 
   test('sitemap lists exactly the indexable pages', () => {
     assert.deepEqual(locs.sort(), indexable.map((p) => `${ORIGIN}${p.path}`).sort());
+  });
+
+  test('every sitemap URL has a valid, past <lastmod>', () => {
+    const xml = sitemaps.map((url) => readFileSync(join(dist, new URL(url).pathname), 'utf8'));
+    const entries = xml.flatMap((x) => [...x.matchAll(/<url>(.*?)<\/url>/gs)].map((m) => m[1]));
+    assert.equal(entries.length, locs.length);
+    for (const entry of entries) {
+      const lastmod = entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
+      assert.ok(lastmod, `missing lastmod: ${entry}`);
+      const time = Date.parse(lastmod);
+      assert.ok(!Number.isNaN(time) && time <= Date.now(), `bad lastmod: ${lastmod}`);
+    }
   });
 
   test('sitemap URLs are canonical (https, apex, trailing slash)', () => {
