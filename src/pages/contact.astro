@@ -13,10 +13,18 @@ const crumbs: Crumb[] = [
 
 const trackers = tools.filter((t) => t.sourceUrl);
 
+/** What a useful bug report includes, per tool. */
+const reportHints: Record<string, string> = {
+  'sql-compare':
+    "Please include your browser, the dialect you selected and, if you can, a small SQL sample that shows the problem. Don't post confidential SQL.",
+  'js-quiz':
+    'Please include your browser, the question it happened on and what you expected to see.',
+};
+
 const seo = {
   title: 'Contact',
   description:
-    'How to reach AllOfCode: report a bug, request a feature or suggest a new developer tool.',
+    'How to reach AllOfCode: report a bug or request a feature on GitHub, or email halo@allofcode.com about anything else.',
   path,
   jsonLd: graph(breadcrumbSchema(crumbs)),
 };
@@ -34,9 +42,7 @@ const seo = {
           <p class="mono contact__label">{t.name}</p>
           <h2>Report a bug or request a feature</h2>
           <p class="muted">
-            Issues for {t.name} are tracked publicly on GitHub. Please include your browser, the
-            dialect you selected and, if you can, a small SQL sample that shows the problem. Don't
-            post confidential SQL.
+            Issues for {t.name} are tracked publicly on GitHub. {reportHints[t.slug] ?? ''}
           </p>
           <a href={`${t.sourceUrl}/issues`} class="btn btn--primary">
             Open {t.name} issues on GitHub

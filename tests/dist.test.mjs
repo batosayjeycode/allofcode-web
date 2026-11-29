@@ -274,6 +274,13 @@ describe('structured data', () => {
     }
   });
 
+  test('Organization and the Contact page share the official email', () => {
+    const org = byPath['/'][0]['@graph'].find((n) => n['@type'] === 'Organization');
+    assert.equal(org.email, 'halo@allofcode.com');
+    const contact = pages.find((p) => p.path === '/contact/');
+    assert.match(contact.html, /href="mailto:halo@allofcode\.com"/);
+  });
+
   test('Organization logo exists', () => {
     const org = byPath['/'][0]['@graph'].find((n) => n['@type'] === 'Organization');
     assert.ok(existsSync(join(dist, new URL(org.logo.url).pathname)));
