@@ -38,6 +38,7 @@ const featureList = [
   'Handles console output, thrown errors, async code and timeouts',
   'Result with score, accuracy, time spent and a per-question answer review',
   'Rule-based interviewer summary: strengths, gaps, difficulty breakdown and follow-up topics',
+  'Export the result as a PDF report, with the summary and answer review',
   'Runs entirely in the browser, no account needed',
 ];
 
@@ -204,7 +205,7 @@ const faqs = [
   },
   {
     q: 'Can I pause the timer or start again?',
-    a: 'No. The timer keeps running if you switch tabs or reload, and an active quiz can’t be restarted. Once the result is shown you can start a new quiz, which begins with a fresh 5-minute preparation and a new question order.',
+    a: 'No. The timer keeps running if you switch tabs or reload, and an active quiz can’t be restarted. Once the result is shown you can start a new quiz, which returns to the intro page, then begins with a fresh 5-minute preparation and a new question order.',
   },
   {
     q: 'Do all candidates see the same questions?',
@@ -375,11 +376,18 @@ const faqs = [
           </div>
           <ol class="steps">
             <li>
+              <h3>Read the intro</h3>
+              <p>
+                Open <a href={tool.appUrl}>js-quiz.allofcode.com</a>. A short intro explains the
+                topics, scoring, rules and timing. Nothing is timed until you click{' '}
+                <strong>Start JavaScript Challenge</strong>.
+              </p>
+            </li>
+            <li>
               <h3>Review the questions</h3>
               <p>
-                Open <a href={tool.appUrl}>js-quiz.allofcode.com</a>. For the first{' '}
-                <strong>5 minutes</strong> every question is shown read-only, so you can read the
-                snippets before the clock starts. This step can't be skipped.
+                For the next <strong>5 minutes</strong> every question is shown read-only, so you
+                can read the snippets before the quiz clock starts. This step can't be skipped.
               </p>
             </li>
             <li>
@@ -407,7 +415,8 @@ const faqs = [
               <h3>See your result</h3>
               <p>
                 The quiz ends when every question has been run or the time runs out, and the result
-                opens on its own. Questions you didn't run count as unanswered.
+                opens on its own. Questions you didn't run count as unanswered. Click{' '}
+                <strong>Export PDF</strong> to save it as a report.
               </p>
             </li>
           </ol>
@@ -512,6 +521,13 @@ const faqs = [
             areas for improvement by topic, a breakdown by difficulty, and suggested follow-up
             topics for the interview. The same answers always produce the same summary.
           </p>
+          <h3>PDF report</h3>
+          <p>
+            <strong>Export PDF</strong> opens the browser's print dialog; choose{' '}
+            <em>Save as PDF</em>. The report has the start and end time, time limit and session ID,
+            the score and stats, the interviewer summary, and every question's review expanded. It
+            is a text-based PDF made by your browser, so nothing is uploaded.
+          </p>
           <h3>Performance rating</h3>
           <p>The summary turns your percentage of points into a rating:</p>
           <ul>
@@ -566,7 +582,10 @@ const faqs = [
             Code runs in a browser Web Worker, so the DOM and Node.js APIs such as{' '}
             <code>require</code> aren't available.
           </li>
-          <li>There are no accounts, saved history or shareable result links.</li>
+          <li>
+            There are no accounts, saved history or shareable result links. To keep a result, export
+            it as a PDF.
+          </li>
           <li>
             Everything runs in the browser. Someone who clears site data or edits it with developer
             tools before starting can get a fresh session; stopping that would need a server.
