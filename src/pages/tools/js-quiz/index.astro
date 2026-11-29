@@ -45,9 +45,11 @@ const featureList = [
 const screenshot = await getImage({ src: desktopShot, format: 'png', width: 1440 });
 
 const seo = {
-  title: 'JavaScript Quiz: Predict the Output, Run the Code',
+  title: 'JavaScript Quiz: Predict the Output',
   description,
   path,
+  ogImage: '/og/js-quiz.png',
+  ogImageAlt: 'JS Quiz on AllOfCode: predict the output, then run the code',
   jsonLd: graph(
     softwareApplicationSchema(tool, {
       description,
