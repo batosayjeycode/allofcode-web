@@ -58,7 +58,7 @@ export const tools: Tool[] = [
       '10 questions on coercion, scope, closures, promises and the event loop, shuffled per session',
       'Your answer is checked against the real output of the code, not a stored string',
       'Timed: 5 minutes to read the questions, then 5, 10 or 15 minutes to answer',
-      'Result with accuracy, a per-question review and a rule-based interviewer summary',
+      'Result with accuracy, a per-question review and a rule-based interviewer summary, exportable as PDF',
     ],
     tags: ['JavaScript', 'Event loop', 'Interview prep', 'Browser-only'],
   },
